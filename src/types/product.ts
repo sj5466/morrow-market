@@ -44,3 +44,41 @@ export interface FilterChipProps {
 	icon?: ReactNode;
 	mode?: Mode;
 }
+
+/* ───────── 상품 상세 (상세 API에서만 내려오는 추가 정보) ───────── */
+
+export interface ProductImage {
+	src: string;
+	/** 이미지마다 다른 대체 텍스트 (스크린리더용) */
+	alt: string;
+}
+
+export interface ProductOption {
+	id: string;
+	/** 예: 30ml, 2개입, 아이보리 */
+	label: string;
+	price: number;
+	originalPrice: number;
+}
+
+export interface ProductDetailInfo {
+	/** 어떤 상품의 상세 정보인지 (Product.id) */
+	productId: number;
+	/** 브레드크럼용 세부 분류 (예: 세럼 · 앰플) */
+	subCategory: string;
+	/** 갤러리 이미지. 첫 번째가 대표 이미지 */
+	images: ProductImage[];
+	/** "이런 피부에 추천해요" 칩 */
+	recommendFor: string[];
+	/** 추천 영역 아래 한두 줄 설명 */
+	description: string;
+	/** 옵션 묶음 제목 (용량, 구성, 색상 등) */
+	optionTitle: string;
+	/** 첫 번째 옵션의 가격 = 목록의 price / originalPrice */
+	options: ProductOption[];
+	/** CLEAN POINT: 모로우 클린 기준을 통과한 이유 */
+	cleanPoints: string[];
+}
+
+/** 상세 페이지에서 쓰는 최종 형태 = 목록 정보 + 상세 추가 정보 */
+export interface ProductDetail extends Product, Omit<ProductDetailInfo, 'productId'> {}

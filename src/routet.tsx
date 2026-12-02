@@ -17,7 +17,12 @@ export const router = createBrowserRouter([
 		children: [
 			{ index: true, element: <HomePage /> },
 			{ path: 'products', element: <ProductListPage /> },
-			{ path: 'products/:id', element: <ProductDetailPage /> },
+			{
+				path: 'products/:id',
+				element: <ProductDetailPage />,
+				// 모바일에서 공통 헤더 · 하단 탭 대신 페이지 자체 상단(뒤로 버튼)과 하단 구매 바를 쓴다
+				handle: { hideMobileChrome: true },
+			},
 			{ path: 'cart', element: <CartPage /> },
 			{ path: 'mypage', element: <ProfileSetupPage /> },
 			{ path: 'wishlist', element: <RecommendPage /> },

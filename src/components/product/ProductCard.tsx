@@ -18,7 +18,10 @@ function ProductCard({ product, action, showStats = false }: ProductCardProps) {
 	return (
 		<article className="flex flex-col gap-2.5">
 			<div className="relative">
-				<a href={detailPath} className="flex aspect-[4/5] items-center justify-center rounded-full bg-mint-50">
+				<a
+					href={detailPath}
+					className="flex aspect-[4/5] items-center justify-center rounded-full bg-mint-50"
+				>
 					<img src={product.img} alt={product.name} className="w-[56%]" />
 				</a>
 				{product.tag && (
@@ -26,7 +29,9 @@ function ProductCard({ product, action, showStats = false }: ProductCardProps) {
 						{product.tag}
 					</span>
 				)}
-				{action && <div className="absolute bottom-1.5 right-0.5">{action}</div>}
+				{action && (
+					<div className="absolute bottom-1.5 right-0.5">{action}</div>
+				)}
 			</div>
 			<div className="flex flex-col gap-1 px-1">
 				<span className="self-start rounded-full bg-mint-100 px-2.5 py-0.5 text-[11px] text-primary">
@@ -46,8 +51,8 @@ function ProductCard({ product, action, showStats = false }: ProductCardProps) {
 				</p>
 				{showStats && (
 					<p className="text-xs text-sub">
-						★ {product.rating} ({product.reviewCount.toLocaleString('ko-KR')}) · ♥{' '}
-						{product.likeCount.toLocaleString('ko-KR')}
+						★ {product.rating} ({product.reviewCount.toLocaleString('ko-KR')}) ·
+						♥ {product.likeCount.toLocaleString('ko-KR')}
 					</p>
 				)}
 			</div>

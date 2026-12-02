@@ -1,16 +1,18 @@
 import type { Mode } from '@/types/product';
 
+type SortSelectProps = {
+	sortList: Record<string, string>;
+	mode: Mode;
+	selectedSortId: string;
+	onChangeSortId: (value: string) => void;
+};
+
 function SortSelect({
 	sortList,
 	mode,
 	selectedSortId,
 	onChangeSortId,
-}: {
-	sortList: Record<string, string>;
-	mode: Mode;
-	selectedSortId: string;
-	onChangeSortId: (value: string) => void;
-}) {
+}: SortSelectProps) {
 	return (
 		<>
 			<select
@@ -23,7 +25,7 @@ function SortSelect({
 				onChange={(e) => onChangeSortId(e.target.value)}
 			>
 				{Object.entries(sortList).map(([key, value]) => (
-					<option key={key} value={key} selected={key === selectedSortId}>
+					<option key={key} value={key}>
 						{value}
 					</option>
 				))}

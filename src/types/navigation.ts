@@ -10,7 +10,9 @@ export type IconName =
 	| 'check'
 	| 'plus'
 	| 'minus'
-	| 'close';
+	| 'close'
+	| 'prev'
+	| 'cart';
 
 export interface NavLink {
 	id: string;

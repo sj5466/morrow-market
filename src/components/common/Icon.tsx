@@ -17,7 +17,9 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
 			<path d="M6 18l7-7" />
 		</>
 	),
-	heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
+	heart: (
+		<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+	),
 	user: (
 		<>
 			<circle cx="12" cy="8" r="4" />
@@ -41,6 +43,13 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
 	plus: <path d="M12 5v14M5 12h14" />,
 	minus: <path d="M5 12h14" />,
 	close: <path d="M6 6l12 12M18 6L6 18" />,
+	prev: <path d="M15 6l-6 6 6 6" />,
+	cart: (
+		<>
+			<path d="M5 8h14l-1 12H6z" />
+			<path d="M9 8a3 3 0 0 1 6 0" />
+		</>
+	),
 };
 
 interface IconProps {
@@ -51,7 +60,12 @@ interface IconProps {
 	filled?: boolean;
 }
 
-function Icon({ name, className = 'size-5', strokeWidth = 1.8, filled = false }: IconProps) {
+function Icon({
+	name,
+	className = 'size-5',
+	strokeWidth = 1.8,
+	filled = false,
+}: IconProps) {
 	return (
 		<svg
 			className={className}
