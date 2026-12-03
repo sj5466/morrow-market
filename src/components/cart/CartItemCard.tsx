@@ -9,7 +9,7 @@ interface CartItemCardProps {
 	product: Product;
 }
 
-/** 장바구니 상품 한 줄. 선택 · 수량 · 삭제 동작은 아직 연결하지 않았다 (5주 차) */
+// TODO: 선택, 수량, 삭제 연결 (5주차)
 function CartItemCard({ item, product }: CartItemCardProps) {
 	const detailPath = `/products/${product.id}`;
 

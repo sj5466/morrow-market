@@ -6,7 +6,6 @@ interface MobileUserGnbProps {
 	cartCount: number;
 }
 
-/** 모바일 헤더 오른쪽 메뉴 (검색, 장바구니) */
 function MobileUserGnb({ menus, cartCount }: MobileUserGnbProps) {
 	return (
 		<nav aria-label="사용자 메뉴" className="flex gap-2">

@@ -1,31 +1,20 @@
 import type { FilterChipProps } from '@/types/product';
 
 function PriceFilterChip({ filter }: { filter: FilterChipProps }) {
+	const { label, pressed, onClick, icon } = filter;
+
 	return (
-		<div>
-			<button
-				type="button"
-				aria-pressed={filter.pressed}
-				className={`${filter.icon ? 'flex items-center gap-1.5' : ''} h-9 rounded-full border border-line ${filter.mode === 'mobile' ? 'bg-surface px-3.5' : 'px-3'} bg-surface px-3.5 text-[13px]`}
-			>
-				{filter.icon && (
-					<svg
-						className="size-3.5"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M6 18c0-8 5-12 13-12 0 8-4 13-12 13" />
-						<path d="M6 18l7-7" />
-					</svg>
-				)}
-				{filter.label}
-			</button>
-		</div>
+		<button
+			type="button"
+			aria-pressed={pressed}
+			onClick={onClick}
+			className={`flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[13px] ${
+				pressed ? 'border-primary bg-mint-100 font-bold text-primary' : 'border-line bg-surface'
+			}`}
+		>
+			{icon}
+			{label}
+		</button>
 	);
 }
 

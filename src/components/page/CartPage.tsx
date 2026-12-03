@@ -5,8 +5,12 @@ import { calcCartSummary, type CartLine } from '@/utils/cart';
 import { formatPrice } from '@/utils/price';
 import { getProduct } from '@/utils/products';
 
+/**
+ * CartPage 컴포넌트
+ * 장바구니 페이지를 렌더링합니다.
+ */
 function CartPage() {
-	// 장바구니 항목과 상품 정보를 짝지어 둔다. 상품을 못 찾은 항목은 제외
+	// 장바구니 항목 + 상품 정보 (못 찾은 상품은 제외)
 	const lines: CartLine[] = cartItems.flatMap((item) => {
 		const product = getProduct(item.productId);
 		return product ? [{ item, product }] : [];

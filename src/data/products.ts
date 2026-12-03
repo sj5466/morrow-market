@@ -1,32 +1,27 @@
-import type { Category, Product } from '@/types/product';
+import type { Category, PriceRange, Product, SortKey } from '@/types/product';
 
 export const categories: Category[] = [
-	{ id: 'total', name: '전체', selected: true },
-	{ id: 'beauty', name: '뷰티', selected: false },
-	{ id: 'living', name: '생활', selected: false },
-	{ id: 'food', name: '식품', selected: false },
-	{ id: 'fashion', name: '패션', selected: false },
+	{ id: 'total', name: '전체' },
+	{ id: 'beauty', name: '뷰티' },
+	{ id: 'living', name: '생활' },
+	{ id: 'food', name: '식품' },
+	{ id: 'fashion', name: '패션' },
 ];
 
-export const sortList: Record<string, string> = {
-	cb1: '인기순',
-	cb2: '낮은 가격순',
-	cb3: '높은 가격순',
-	cb4: '리뷰 많은 순',
+export const sortList: Record<SortKey, string> = {
+	popular: '인기순',
+	priceAsc: '낮은 가격순',
+	priceDesc: '높은 가격순',
+	reviews: '리뷰 많은 순',
 };
 
-export const mobileFilterList: Record<string, string> = {
-	mfc1: '내 피부 맞춤',
-	mfc2: '할인 상품',
-};
+export const priceRanges: PriceRange[] = [
+	{ id: 'under10k', label: '1만원 이하', min: 0, max: 10000 },
+	{ id: '10to30k', label: '1–3만원', min: 10001, max: 29999 },
+	{ id: 'over30k', label: '3만원 이상', min: 30000, max: Infinity },
+];
 
-export const priceFilterList: Record<string, string> = {
-	pfc1: '1만원 이하',
-	pfc2: '1–3만원',
-	pfc3: '3만원 이상',
-};
-
-// 서버가 보내 준 응답이라고 가정한다. 4주 차에 MSW 핸들러로 옮긴다.
+// api 응답 가정 => 4주차 MSW로 이동
 export const products: Product[] = [
 	{
 		id: 1,
@@ -140,7 +135,7 @@ export const products: Product[] = [
 		reviewCount: 204,
 		likeCount: 87,
 	},
-	// ───── 9번부터: 필터 · 정렬 · 페이지네이션 연습용 추가 데이터 ─────
+	// 9번부터 필터/페이징 테스트용 데이터
 	{
 		id: 9,
 		name: '약산성 젤 클렌저 200ml',

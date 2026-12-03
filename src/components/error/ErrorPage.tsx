@@ -1,11 +1,7 @@
 import { Link } from 'react-router';
 import Icon from '@/components/common/Icon';
 
-/**
- * 라우트 errorElement용 화면.
- * 렌더링 중 에러가 나면 RootLayout 대신 이 화면만 그려지므로
- * Header 없이도 로고 · 홈 이동 · 다시 시도가 가능하도록 단독으로 구성한다.
- */
+// errorElement용. 레이아웃 없이 단독으로 보여서 로고, 홈 링크 따로 넣음
 function ErrorPage() {
 	return (
 		<div className="flex min-h-dvh flex-col bg-ivory">

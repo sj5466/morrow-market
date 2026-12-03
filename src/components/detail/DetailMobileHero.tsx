@@ -2,6 +2,11 @@ import { Link } from 'react-router';
 import Icon from '@/components/common/Icon';
 import type { ProductImage } from '@/types/product';
 
+/**
+ * DetailMobileHero 컴포넌트
+ * 모바일 화면에서 상품 상세 페이지의 히어로 섹션을 렌더링합니다.
+ */
+
 type DetailMobileHeroProps = {
 	images?: ProductImage[];
 	selectedImage: ProductImage | null;

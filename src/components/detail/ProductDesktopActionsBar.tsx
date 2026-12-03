@@ -1,3 +1,7 @@
+/**
+ * ProductDesktopActionsBar 컴포넌트
+ * 데스크탑 화면에서 상품 상세 페이지의 액션 바를 렌더링합니다.
+ */
 function ProductDesktopActionsBar() {
 	return (
 		<div className="hidden gap-2.5 md:flex">

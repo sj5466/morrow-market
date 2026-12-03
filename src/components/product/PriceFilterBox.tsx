@@ -1,19 +1,25 @@
-import { priceFilterList } from '@/data/products';
+import { priceRanges } from '@/data/products';
+import type { PriceRangeId } from '@/types/product';
 import PriceFilterChip from './PriceFilterChip';
 
-function PriceFilterBox() {
+type PriceFilterBoxProps = {
+	selected: PriceRangeId | null;
+	onChange: (range: PriceRangeId | null) => void;
+};
+
+function PriceFilterBox({ selected, onChange }: PriceFilterBoxProps) {
 	return (
 		<section className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-[18px]">
 			<h2 className="text-[15px] font-bold">가격대</h2>
 			<div className="flex flex-wrap gap-2">
-				{Object.entries(priceFilterList).map(([key, value]) => (
+				{priceRanges.map((range) => (
 					<PriceFilterChip
-						key={key}
+						key={range.id}
 						filter={{
-							label: value,
-							pressed: false,
-							mode: 'desktop',
-							onClick: () => {},
+							label: range.label,
+							pressed: selected === range.id,
+							// 선택된 칩 다시 누르면 해제
+							onClick: () => onChange(selected === range.id ? null : range.id),
 						}}
 					/>
 				))}

@@ -1,11 +1,7 @@
 import { Link } from 'react-router';
 import Icon from '@/components/common/Icon';
 
-/**
- * 404 페이지.
- * RootLayout 안(path: '*')과 errorElement(레이아웃 없음) 양쪽에서 쓰이므로
- * Header에 의존하지 않고 이 화면만으로 홈에 돌아갈 수 있게 구성한다.
- */
+// 404 페이지
 function NotFoundPage() {
 	return (
 		<main className="flex min-h-[calc(100dvh-160px)] items-center justify-center px-5 py-10 md:min-h-[70vh]">

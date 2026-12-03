@@ -5,7 +5,6 @@ type QuantityStepperProps = {
 	max?: number;
 };
 
-/** 수량 − / + 버튼. 상세 페이지와 장바구니에서 같이 쓴다 */
 function QuantityStepper({ value, onChange, min = 1, max = 99 }: QuantityStepperProps) {
 	return (
 		<div className="flex items-center gap-1">

@@ -20,7 +20,7 @@ export const router = createBrowserRouter([
 			{
 				path: 'products/:id',
 				element: <ProductDetailPage />,
-				// 모바일에서 공통 헤더 · 하단 탭 대신 페이지 자체 상단(뒤로 버튼)과 하단 구매 바를 쓴다
+				// 상세는 모바일 헤더, 하단탭 숨김
 				handle: { hideMobileChrome: true },
 			},
 			{ path: 'cart', element: <CartPage /> },

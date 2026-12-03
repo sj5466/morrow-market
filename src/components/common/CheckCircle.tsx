@@ -1,6 +1,5 @@
 import Icon from '@/components/common/Icon';
 
-/** 원형 체크 표시. 클릭 처리는 감싸는 버튼이 담당한다 */
 function CheckCircle({ checked }: { checked: boolean }) {
 	return (
 		<span

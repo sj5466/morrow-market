@@ -5,9 +5,13 @@ import MobileUserGnb from '@/components/menu/MobileUserGnb';
 import UserGnb from '@/components/menu/UserGnb';
 import { categoryMenus, mobileUserMenus, userMenus } from '@/data/navigation';
 
+/**
+ * Header 컴포넌트
+ * 사이트의 헤더를 렌더링합니다.
+ */
+
 interface HeaderProps {
 	cartCount: number;
-	/** true면 모바일 헤더를 그리지 않는다 (상세 페이지처럼 자체 상단 UI가 있는 화면) */
 	hideMobileHeader?: boolean;
 }
 

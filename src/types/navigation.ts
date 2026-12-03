@@ -12,17 +12,18 @@ export type IconName =
 	| 'minus'
 	| 'close'
 	| 'prev'
-	| 'cart';
+	| 'cart'
+	| 'star';
 
 export interface NavLink {
 	id: string;
 	label: string;
 	to: string;
 	icon?: IconName;
-	/** 기획전처럼 강조해서 보여 줄 메뉴 */
+	// 기획전 강조
 	highlight?: boolean;
-	/** 하단 탭바 가운데의 큰 원형 버튼 */
+	// 하단탭 가운데 큰 버튼
 	featured?: boolean;
-	/** 장바구니 개수 배지를 붙일 메뉴 */
+	// 장바구니 개수 배지
 	showCartCount?: boolean;
 }

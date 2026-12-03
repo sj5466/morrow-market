@@ -2,11 +2,8 @@ import type { ProductDetailInfo } from '@/types/product';
 
 const INGREDIENTS_IMAGE = '/images/ingredients.svg';
 
-/**
- * 상품 상세 API(GET /products/:id) 응답이라고 가정한 추가 정보.
- * 목록 정보(이름, 가격 등)는 products.ts에 있고, 여기에는 상세 화면에만 필요한 값만 둔다.
- * 모든 상품에 있는 건 아니다 → 없는 상품은 상세 화면에서 대체 처리가 필요하다.
- */
+// 상세 api 응답 가정. 이름, 가격 등은 products.ts에 있음
+// 일부 상품만 있음
 export const productDetails: ProductDetailInfo[] = [
 	{
 		productId: 1,

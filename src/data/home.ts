@@ -46,6 +46,6 @@ export const banners: Banner[] = [
 	},
 ];
 
-// 홈 화면 구성은 상품 정보를 복사하지 않고 id만 가리킨다
+// 홈 노출 상품 id
 export const homeRecommendIds = [1, 2, 4, 5];
 export const homePopularIds = [5, 2, 4];

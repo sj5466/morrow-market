@@ -9,7 +9,7 @@ export interface CartLine {
 	product: Product;
 }
 
-/** 선택한 상품 기준으로 결제 금액을 계산한다 */
+// 선택한 상품 기준 결제 금액
 export const calcCartSummary = (lines: CartLine[]) => {
 	const selected = lines.filter((line) => line.item.checked);
 
@@ -23,7 +23,7 @@ export const calcCartSummary = (lines: CartLine[]) => {
 		listTotal,
 		discount,
 		shippingFee,
-		/** 무료배송까지 남은 금액. 이미 채웠으면 0 */
+		// 무료배송까지 남은 금액
 		remainingForFreeShipping: Math.max(0, FREE_SHIPPING_THRESHOLD - saleTotal),
 		payTotal: saleTotal + shippingFee,
 	};

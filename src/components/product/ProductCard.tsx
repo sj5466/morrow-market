@@ -4,13 +4,12 @@ import { formatPrice, getDiscountRate } from '@/utils/price';
 
 interface ProductCardProps {
 	product: Product;
-	/** 이미지 오른쪽 아래에 넣을 버튼 (예: 찜 버튼). 없으면 비워 둔다 */
+	// 이미지 오른쪽 아래 버튼 (찜)
 	action?: ReactNode;
-	/** 별점 · 리뷰 수 · 좋아요 수 표시 여부 (상품 목록에서 사용) */
+	// 별점, 리뷰 수 표시 (목록 페이지)
 	showStats?: boolean;
 }
 
-/** 상품 하나를 그리는 카드. 목록 레이아웃(<ul>, 그리드, 가로 스크롤)은 부모가 정한다 */
 function ProductCard({ product, action, showStats = false }: ProductCardProps) {
 	const discountRate = getDiscountRate(product);
 	const detailPath = `/products/${product.id}`;

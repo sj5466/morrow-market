@@ -1,14 +1,17 @@
 import type { ProductOption } from '@/types/product';
 import { formatPrice } from '@/utils/price';
 
+/**
+ * OptionCard 컴포넌트
+ * 상품 옵션을 선택할 수 있는 카드 버튼을 렌더링합니다.
+ */
+
 type OptionCardProps = {
 	option: ProductOption;
 	selected: boolean;
-	/** 클릭되면 내 옵션 id를 부모에게 알려준다 */
 	onSelect: (id: string) => void;
 };
 
-/** 옵션(용량 · 구성 · 색상) 선택 카드 하나 */
 function OptionCard({ option, selected, onSelect }: OptionCardProps) {
 	return (
 		<button

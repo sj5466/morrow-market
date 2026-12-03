@@ -6,7 +6,6 @@ interface UserGnbProps {
 	cartCount: number;
 }
 
-/** 데스크톱 헤더 오른쪽 사용자 메뉴 */
 function UserGnb({ menus, cartCount }: UserGnbProps) {
 	return (
 		<nav aria-label="사용자 메뉴" className="flex shrink-0 gap-1">

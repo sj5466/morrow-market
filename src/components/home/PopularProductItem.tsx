@@ -7,6 +7,11 @@ interface PopularProductItemProps {
 	rank: number;
 }
 
+/**
+ * PopularProductItem 컴포넌트
+ * 인기 상품 항목을 렌더링합니다.
+ */
+
 function PopularProductItem({ product, rank }: PopularProductItemProps) {
 	return (
 		<a
@@ -16,7 +21,9 @@ function PopularProductItem({ product, rank }: PopularProductItemProps) {
 			<span className="flex size-16 shrink-0 items-center justify-center rounded-[20px] bg-mint-50">
 				<img src={product.img} alt="" className="h-[54px] w-[46px]" />
 			</span>
-			<span className="font-mono text-[15px] text-primary">{String(rank).padStart(2, '0')}</span>
+			<span className="font-mono text-[15px] text-primary">
+				{String(rank).padStart(2, '0')}
+			</span>
 			<span className="flex min-w-0 flex-1 flex-col gap-0.5">
 				<span className="truncate text-sm">{product.name}</span>
 				<strong className="text-sm">{formatPrice(product.price)}</strong>

@@ -1,9 +1,15 @@
 import { useState } from 'react';
 import { categories, products, sortList } from '@/data/products';
-import { mobileFilterList } from '@/data/products';
-import PriceFilterChip from '@/components/product/PriceFilterChip';
-
+import type { CategoryId, PriceRangeId, SortKey } from '@/types/product';
+import {
+	countByCategory,
+	filterProducts,
+	paginate,
+	sortProducts,
+} from '@/utils/productFilter';
+import Icon from '@/components/common/Icon';
 import Pagination from '@/components/common/Pagination';
+import PriceFilterChip from '@/components/product/PriceFilterChip';
 import SortSelect from '@/components/product/SortSelect';
 import ProductListHeader from '@/components/product/ProductListHeader';
 import CategoryTabs from '@/components/product/CategoryTabs';
@@ -12,71 +18,61 @@ import ProductGrid from '@/components/product/ProductGrid';
 import SkinPlanToggle from '@/components/product/SkinPlanToggle';
 import PriceFilterBox from '@/components/product/PriceFilterBox';
 
-const DEFAULT_SORT = 'cb1';
-const DEFAULT_PAGE_LIMIT = 12; // 페이지 안에 표시될 상품 개수
+const DEFAULT_SORT: SortKey = 'popular';
+const PAGE_SIZE = 12; // 한 페이지 상품 개수
 
 function ProductListPage() {
-	const category = categories.find((category) => category.selected);
-	const [selectedCategoryId, setSelectedCategoryId] = useState(category?.id);
-	const [selectedSortId, setSelectedSortId] = useState(DEFAULT_SORT);
+	const [category, setCategory] = useState<CategoryId>('total');
+	const [sort, setSort] = useState<SortKey>(DEFAULT_SORT);
+	const [skinOnly, setSkinOnly] = useState(false);
+	const [onlySale, setOnlySale] = useState(false);
+	const [priceRange, setPriceRange] = useState<PriceRangeId | null>(null);
 	const [currentPage, setCurrentPage] = useState(0);
 
-	// api 만들기 전 임시로 데이터 필터 함 => 상태관리에 넣어서 임시로 쓸 예정
-	const filteredCategotyProducts = (categoryId: string) => {
-		return categoryId === 'total'
-			? products
-			: products.filter((product) => product.category === categoryId);
-	};
-
-	// api 만들기 전 임시로 데이터 필터 함
-	const handleCountLength = (categoryId: string) => {
-		let list = [...products];
-		if (categoryId !== 'total') {
-			list = list.filter((product) => product.category === categoryId);
-		}
-		return list.length;
-	};
-
-	// api 만들기 전 임시로 데이터 필터 함 => 카테고리 필터 + 콤보박스 기준 정렬
-	const visibleProducts = [
-		...filteredCategotyProducts(selectedCategoryId!),
-	].sort((a, b) => {
-		switch (selectedSortId) {
-			case 'cb1': //인기순
-				return b.likeCount - a.likeCount;
-			case 'cb2': // 낮은 가격
-				return a.price - b.price;
-			case 'cb3': // 높은 가격
-				return b.price - a.price;
-			case 'cb4': // 리뷰 많은 순
-				return b.reviewCount - a.reviewCount;
-			default:
-				return 0;
-		}
+	// api 붙이면 서버(MSW)에서 처리할 부분
+	const filtered = filterProducts(products, {
+		category,
+		skinOnly,
+		onlySale,
+		priceRange,
 	});
+	const sorted = sortProducts(filtered, sort);
+	const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+	const pageProducts = paginate(sorted, currentPage, PAGE_SIZE);
 
-	//  api 만들기 전 임시로 데이터 필터 함 => 현재 페이지에 표시될 상품 목록
-	const currentPageProducts = visibleProducts.slice(
-		currentPage * DEFAULT_PAGE_LIMIT,
-		(currentPage + 1) * DEFAULT_PAGE_LIMIT,
-	);
+	// 필터 바뀌면 1페이지로 초기화
+	const handleCategoryChange = (id: CategoryId) => {
+		setCategory(id);
+		setCurrentPage(0);
+	};
+	const handleSortChange = (key: SortKey) => {
+		setSort(key);
+		setCurrentPage(0);
+	};
+	const handleSkinOnlyChange = (checked: boolean) => {
+		setSkinOnly(checked);
+		setCurrentPage(0);
+	};
+	const handleOnlySaleChange = (checked: boolean) => {
+		setOnlySale(checked);
+		setCurrentPage(0);
+	};
+	const handlePriceRangeChange = (range: PriceRangeId | null) => {
+		setPriceRange(range);
+		setCurrentPage(0);
+	};
+	const handleResetFilters = () => {
+		setCategory('total');
+		setSkinOnly(false);
+		setOnlySale(false);
+		setPriceRange(null);
+		setCurrentPage(0);
+	};
 
-	// 전체 페이지 수 계산
-	const totalPages = Math.ceil(visibleProducts.length / DEFAULT_PAGE_LIMIT);
-
-	// 메뉴 클릭할 때랑 카테고리 클릭 할 때 같이 사용하기 예정 => 상태관리에 넣어서 사용 예정
-	const handleSelectedCategory = (categoryId: string) => {
-		setSelectedCategoryId(categoryId);
-		setCurrentPage(0); // 카테고리 변경 시 페이지 초기화
-
-		categories.map((category) => {
-			category.selected = false;
-		});
-
-		const selectedCategory = categories.find(
-			(category) => category.id === categoryId,
-		);
-		if (selectedCategory) selectedCategory.selected = true;
+	const categoryFilter = {
+		list: categories,
+		selectedId: category,
+		onSelect: handleCategoryChange,
 	};
 
 	return (
@@ -84,42 +80,35 @@ function ProductListPage() {
 			<ProductListHeader />
 			{/* 모바일 필터: 카테고리 탭 + 칩 + 정렬 */}
 			<div className="flex flex-col gap-3.5 md:hidden">
-				<CategoryTabs
-					category={{
-						list: categories,
-						selectedId: selectedCategoryId!,
-						onSelect: handleSelectedCategory,
-					}}
-				/>
+				<CategoryTabs category={categoryFilter} />
 				<div className="flex items-center gap-2">
-					{Object.entries(mobileFilterList).map(([key, value]) => (
-						<PriceFilterChip
-							key={key}
-							filter={{
-								label: value,
-								pressed: false,
-								mode: 'desktop',
-								onClick: () => {},
-								icon: key === 'mfc1',
-							}}
-						/>
-					))}
+					<PriceFilterChip
+						filter={{
+							label: '내 피부 맞춤',
+							pressed: skinOnly,
+							onClick: () => handleSkinOnlyChange(!skinOnly),
+							icon: <Icon name="leaf" className="size-3.5" strokeWidth={2} />,
+						}}
+					/>
+					<PriceFilterChip
+						filter={{
+							label: '할인 상품',
+							pressed: onlySale,
+							onClick: () => handleOnlySaleChange(!onlySale),
+						}}
+					/>
 					<label className="ml-auto">
 						<span className="label-hidden">정렬</span>
 						<SortSelect
 							sortList={sortList}
 							mode="mobile"
-							selectedSortId={selectedSortId}
-							onChangeSortId={setSelectedSortId}
+							selectedSortId={sort}
+							onChangeSortId={handleSortChange}
 						/>
 					</label>
 				</div>
-				<p className="text-[13px] text-sub">
-					총{' '}
-					<strong className="text-ink">
-						{handleCountLength(selectedCategoryId!)}
-					</strong>
-					개 상품
+				<p className="text-[13px] text-sub" aria-live="polite">
+					총 <strong className="text-ink">{sorted.length}</strong>개 상품
 				</p>
 			</div>
 			<div className="flex items-start gap-8">
@@ -130,16 +119,15 @@ function ProductListPage() {
 				>
 					<CategorySidebar
 						category={{
-							list: categories,
-							selectedId: selectedCategoryId!,
-							onSelect: handleSelectedCategory,
-							onCountLength: handleCountLength,
+							...categoryFilter,
+							getCount: (id) => countByCategory(products, id),
 						}}
 					/>
-					{/* MY SKIN PLAN  */}
-					<SkinPlanToggle />
-					{/* 가격대 필터 */}
-					<PriceFilterBox />
+					<SkinPlanToggle checked={skinOnly} onChange={handleSkinOnlyChange} />
+					<PriceFilterBox
+						selected={priceRange}
+						onChange={handlePriceRangeChange}
+					/>
 				</aside>
 
 				<section
@@ -147,31 +135,44 @@ function ProductListPage() {
 					className="flex min-w-0 flex-1 flex-col gap-[18px]"
 				>
 					<div className="hidden items-center justify-between md:flex">
-						<p className="text-sm text-sub">
-							총{' '}
-							<strong className="text-ink">
-								{handleCountLength(selectedCategoryId!)}
-							</strong>
-							개
+						<p className="text-sm text-sub" aria-live="polite">
+							총 <strong className="text-ink">{sorted.length}</strong>개
 						</p>
 						<label>
 							<span className="label-hidden">정렬</span>
 							<SortSelect
 								sortList={sortList}
 								mode="desktop"
-								selectedSortId={selectedSortId}
-								onChangeSortId={setSelectedSortId}
+								selectedSortId={sort}
+								onChangeSortId={handleSortChange}
 							/>
 						</label>
 					</div>
-					{/* 상품 목록 그리드 */}
-					<ProductGrid products={currentPageProducts} />
-					{/* 페이징 네이션  */}
-					<Pagination
-						totalPages={totalPages}
-						currentPage={currentPage}
-						onChangePage={setCurrentPage}
-					/>
+
+					{sorted.length === 0 ? (
+						<div className="flex flex-col items-center gap-3 rounded-3xl border border-line bg-surface px-6 py-14 text-center">
+							<p className="font-bold">조건에 맞는 상품이 없어요</p>
+							<p className="text-sm text-sub">
+								필터를 줄이거나 초기화해 보세요.
+							</p>
+							<button
+								type="button"
+								onClick={handleResetFilters}
+								className="mt-1 h-11 rounded-full border border-line px-6 text-sm font-medium hover:bg-mint-50"
+							>
+								필터 초기화
+							</button>
+						</div>
+					) : (
+						<>
+							<ProductGrid products={pageProducts} />
+							<Pagination
+								totalPages={totalPages}
+								currentPage={currentPage}
+								onChangePage={setCurrentPage}
+							/>
+						</>
+					)}
 				</section>
 			</div>
 		</main>

@@ -2,11 +2,10 @@ import Icon from '@/components/common/Icon';
 import { bottomTabs } from '@/data/navigation';
 
 interface MobileBottomNavProps {
-	/** 현재 주소. 3주 차에 React Router의 useLocation으로 바꾼다 */
+	// TODO: NavLink로 변경
 	currentPath: string;
 }
 
-/** 모바일 하단 탭바 (768px 미만) */
 function MobileBottomNav({ currentPath }: MobileBottomNavProps) {
 	return (
 		<nav

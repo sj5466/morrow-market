@@ -50,13 +50,16 @@ const ICON_SHAPES: Record<IconName, ReactNode> = {
 			<path d="M9 8a3 3 0 0 1 6 0" />
 		</>
 	),
+	star: (
+		<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z" />
+	),
 };
 
 interface IconProps {
 	name: IconName;
 	className?: string;
 	strokeWidth?: number;
-	/** 채워진 모양 (예: 찜한 하트) */
+	// 찜한 하트처럼 채운 아이콘
 	filled?: boolean;
 }
 

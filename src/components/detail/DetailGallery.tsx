@@ -5,7 +5,10 @@ type DetailGalleryProps = {
 	selectedImage: ProductImage | null;
 	onClickImg: (index: number) => void;
 };
-
+/**
+ * DetailGallery 컴포넌트
+ * 상품 상세 페이지의 이미지 갤러리를 렌더링합니다.
+ */
 function DetailGallery({
 	images,
 	selectedImage,
