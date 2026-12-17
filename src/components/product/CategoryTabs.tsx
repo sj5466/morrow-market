@@ -1,5 +1,10 @@
 import type { CategoryFilterProps } from '@/types/product';
 
+/**
+ * CategoryTabs 컴포넌트
+ * 상품 카테고리 탭을 렌더링합니다.
+ */
+
 function CategoryTabs({ category }: { category: CategoryFilterProps }) {
 	const { list: categories, selectedId, onSelect } = category;
 

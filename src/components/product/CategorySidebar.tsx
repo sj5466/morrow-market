@@ -1,5 +1,8 @@
 import type { CategoryFilterProps } from '@/types/product';
-
+/**
+ * CategorySidebar 컴포넌트
+ * 상품 카테고리 사이드바를 렌더링합니다.
+ */
 function CategorySidebar({ category }: { category: CategoryFilterProps }) {
 	const { list: categories, selectedId, onSelect, getCount } = category;
 
@@ -21,7 +24,9 @@ function CategorySidebar({ category }: { category: CategoryFilterProps }) {
 							>
 								<span>{item.name}</span>
 								{getCount && (
-									<span className="text-xs font-normal text-sub">{getCount(item.id)}</span>
+									<span className="text-xs font-normal text-sub">
+										{getCount(item.id)}
+									</span>
 								)}
 							</button>
 						</li>

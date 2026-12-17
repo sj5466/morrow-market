@@ -1,15 +1,15 @@
 import type { FormEvent } from 'react';
 import Icon from '@/components/common/Icon';
 
-/**
- * Search 컴포넌트
- * 상품 검색 폼을 렌더링합니다.
- */
 interface SearchProps {
 	onSearch: (keyword: string) => void;
 }
 
-// keydown 대신 form submit 사용 (한글 입력 시 Enter 두 번 실행되는 문제)
+/**
+ * Search 컴포넌트
+ * 상품 검색 폼을 렌더링합니다.
+ */
+
 function Search({ onSearch }: SearchProps) {
 	const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();

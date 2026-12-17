@@ -17,7 +17,11 @@ const tabs: Record<string, string> = {
 	shipping: '배송 / 교환',
 };
 
-const Detail = () => {
+/**
+ * ProductDetailPage 컴포넌트
+ * 상품 상세 페이지를 렌더링합니다.
+ */
+const ProductDetailPage = () => {
 	const { id } = useParams(); // 항상 string | undefined
 	const productId = Number(id);
 
@@ -116,4 +120,4 @@ const Detail = () => {
 	);
 };
 
-export default Detail;
+export default ProductDetailPage;

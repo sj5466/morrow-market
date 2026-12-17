@@ -7,6 +7,11 @@ type PriceFilterBoxProps = {
 	onChange: (range: PriceRangeId | null) => void;
 };
 
+/**
+ * PriceFilterBox 컴포넌트
+ * 가격대 필터 박스를 렌더링합니다.
+ */
+
 function PriceFilterBox({ selected, onChange }: PriceFilterBoxProps) {
 	return (
 		<section className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-[18px]">

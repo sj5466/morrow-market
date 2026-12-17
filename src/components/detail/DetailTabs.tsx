@@ -1,10 +1,5 @@
 import { formatNumber } from '@/utils/price.ts';
 
-/**
- * DetailTabs 컴포넌트
- * 상품 상세 페이지의 탭 버튼을 렌더링합니다.
- */
-
 type DetailTabsProps = {
 	tabKey: string;
 	isSelected: boolean;
@@ -15,6 +10,10 @@ type DetailTabsProps = {
 	};
 };
 
+/**
+ * DetailTabs 컴포넌트
+ * 상품 상세 페이지의 탭 버튼을 렌더링합니다.
+ */
 const DetailTabs = ({
 	tabKey,
 	label,

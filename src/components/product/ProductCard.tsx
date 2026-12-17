@@ -10,6 +10,10 @@ interface ProductCardProps {
 	showStats?: boolean;
 }
 
+/**
+ * ProductCard 컴포넌트
+ * 상품 카드를 렌더링합니다.
+ */
 function ProductCard({ product, action, showStats = false }: ProductCardProps) {
 	const discountRate = getDiscountRate(product);
 	const detailPath = `/products/${product.id}`;

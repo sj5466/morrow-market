@@ -2,6 +2,10 @@ import type { Product } from '@/types/product';
 import ProductCard from '@/components/product/ProductCard';
 import Icon from '@/components/common/Icon';
 
+/**
+ * ProductGrid 컴포넌트
+ * 상품 그리드를 렌더링합니다.
+ */
 function ProductGrid({ products }: { products: Product[] }) {
 	return (
 		<ul className="grid grid-cols-2 gap-x-3 gap-y-[18px] md:gap-x-[18px] md:gap-y-7 lg:grid-cols-3 xl:grid-cols-4">

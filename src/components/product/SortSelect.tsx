@@ -6,8 +6,16 @@ type SortSelectProps = {
 	selectedSortId: SortKey;
 	onChangeSortId: (value: SortKey) => void;
 };
-
-function SortSelect({ sortList, mode, selectedSortId, onChangeSortId }: SortSelectProps) {
+/**
+ * SortSelect 컴포넌트
+ * 상품 정렬 선택을 렌더링합니다.
+ */
+function SortSelect({
+	sortList,
+	mode,
+	selectedSortId,
+	onChangeSortId,
+}: SortSelectProps) {
 	return (
 		<select
 			className={

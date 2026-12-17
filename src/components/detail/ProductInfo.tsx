@@ -5,11 +5,6 @@ import type { ProductDetail, ProductOption } from '@/types/product';
 import { formatPrice, getDiscountRate } from '@/utils/price';
 import DetailSummary from '@/components/detail/DetailSummary';
 
-/**
- * ProductInfo 컴포넌트
- * 상품 상세 페이지의 정보 섹션을 렌더링합니다.
- */
-
 type ProductInfoProps = {
 	detail: ProductDetail;
 	selectedOption: ProductOption | undefined;
@@ -18,6 +13,11 @@ type ProductInfoProps = {
 	onChangeQuantity: (quantity: number) => void;
 	totalPrice: number;
 };
+
+/**
+ * ProductInfo 컴포넌트
+ * 상품 상세 페이지의 정보 섹션을 렌더링합니다.
+ */
 
 function ProductInfo({
 	detail,

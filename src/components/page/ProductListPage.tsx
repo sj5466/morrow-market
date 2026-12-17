@@ -20,6 +20,10 @@ import PriceFilterBox from '@/components/product/PriceFilterBox';
 
 const DEFAULT_SORT: SortKey = 'popular';
 const PAGE_SIZE = 12; // 한 페이지 상품 개수
+/**
+ * ProductListPage 컴포넌트
+ * 상품 목록 페이지를 렌더링합니다.
+ */
 
 function ProductListPage() {
 	const [category, setCategory] = useState<CategoryId>('total');

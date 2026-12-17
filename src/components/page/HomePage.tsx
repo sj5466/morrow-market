@@ -11,13 +11,13 @@ import {
 } from '@/data/home';
 import { pickProducts } from '@/utils/products';
 
+const recommendedProducts = pickProducts(homeRecommendIds);
+const popularProducts = pickProducts(homePopularIds);
+
 /**
  * HomePage 컴포넌트
  * 홈 페이지를 렌더링합니다.
  */
-
-const recommendedProducts = pickProducts(homeRecommendIds);
-const popularProducts = pickProducts(homePopularIds);
 
 function HomePage() {
 	return (

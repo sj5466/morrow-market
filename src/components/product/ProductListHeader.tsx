@@ -1,3 +1,7 @@
+/**
+ * ProductListHeader 컴포넌트
+ * 상품 목록의 헤더를 렌더링합니다.
+ */
 function ProductListHeader() {
 	return (
 		<div className="hidden flex-col gap-1.5 md:flex">
